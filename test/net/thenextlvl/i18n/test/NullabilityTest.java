@@ -1,7 +1,6 @@
 package net.thenextlvl.i18n.test;
 
 import net.kyori.adventure.key.Key;
-import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -20,12 +19,12 @@ public class NullabilityTest extends BaseTest {
     @Test
     @DisplayName("null")
     public void testNull() {
-        Assertions.assertNull(bundle.translator().translate("greetings", SPANISH));
-        Assertions.assertNull(bundle.translator().translate("unknown", SPANISH));
+        Assertions.assertNull(bundle.translator().translate("greetings", BaseTest.SPANISH));
+        Assertions.assertNull(bundle.translator().translate("unknown", BaseTest.SPANISH));
     }
 
     @Override
-    public @NotNull Key key() {
+    public Key key() {
         return Key.key("test", "nullability");
     }
 }
