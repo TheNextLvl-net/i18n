@@ -1,7 +1,6 @@
 package net.thenextlvl.i18n.test;
 
 import net.kyori.adventure.key.Key;
-import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,7 +24,7 @@ public class FileCreationTest extends BaseTest {
     }
 
     @Override
-    public @NotNull Key key() {
+    public Key key() {
         return Key.key("test", "file_creation");
     }
 }

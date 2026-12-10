@@ -8,6 +8,7 @@ import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.TranslationArgument;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.logger.slf4j.ComponentLogger;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.TagPattern;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -17,8 +18,6 @@ import net.kyori.adventure.title.Title;
 import net.kyori.adventure.translation.GlobalTranslator;
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -37,7 +36,7 @@ import java.util.Map;
 import java.util.Properties;
 
 final class ComponentBundleImpl implements ComponentBundle {
-    private static final Logger LOGGER = LoggerFactory.getLogger("net/thenextlvl/i18n");
+    private static final ComponentLogger LOGGER = ComponentLogger.logger("net/thenextlvl/i18n");
     private final Locale fallback;
     private final MiniMessage miniMessage;
     private final Map<String, String> placeholders;
@@ -300,7 +299,7 @@ final class ComponentBundleImpl implements ComponentBundle {
                 try {
                     registry.registerAll(locale, extractResource(name, locale));
                 } catch (final IOException e) {
-                    LOGGER.error("Failed to register resource '{}' ({})", name, locale, e);
+                    LOGGER.error(Component.text("Failed to register resource '{}' ({})"), name, locale, e);
                 }
             });
         }
@@ -360,11 +359,12 @@ final class ComponentBundleImpl implements ComponentBundle {
             final var oldFile = new PropertiesFile(actualPath.resolve(actualResource), charset, new Properties());
             file.merge(oldFile.getRoot());
             if (Files.deleteIfExists(oldFile.getFile()))
-                LOGGER.debug("Migrated resource '{}' to '{}'", oldFile.getFile(), file.getFile());
-            else LOGGER.warn("Failed to delete old resource '{}'", oldFile.getFile());
+                LOGGER.debug(Component.text("Migrated resource '{}' to '{}'"), oldFile.getFile(), file.getFile());
+            else LOGGER.warn(Component.text("Failed to delete old resource '{}'"), oldFile.getFile());
         }
 
         private void migrateResource(final String resource, final Locale locale, final PropertiesFile file) {
+            var migrator = this.migrator;
             if (migrator == null || !migrator.shouldMigrate(resource, file.getRoot())) return;
 
             final var migrated = new Properties(file.getRoot().size());
