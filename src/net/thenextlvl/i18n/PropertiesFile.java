@@ -32,7 +32,7 @@ class PropertiesFile {
         this.root = root;
     }
 
-    protected Properties load() {
+    private Properties load() {
         if (!Files.isRegularFile(getFile())) return (Properties) getRoot().clone();
         try (final var reader = new InputStreamReader(Files.newInputStream(getFile(), READ), charset);
              final var buffer = new BufferedReader(reader)) {
@@ -44,7 +44,7 @@ class PropertiesFile {
         }
     }
 
-    public PropertiesFile save(final FileAttribute<?>... attributes) {
+    PropertiesFile save(final FileAttribute<?>... attributes) {
         try {
             final var root = getRoot();
             Files.createDirectories(getFile().toAbsolutePath().getParent(), attributes);
@@ -60,7 +60,7 @@ class PropertiesFile {
         }
     }
 
-    public PropertiesFile validate(final ComponentBundle.Scope scope) {
+    PropertiesFile validate(final ComponentBundle.Scope scope) {
         final var root = getRoot();
         if (root == defaultRoot) return this;
         if (scope.isFiltering()) root.entrySet().removeIf(entry ->
@@ -69,23 +69,23 @@ class PropertiesFile {
         return this;
     }
 
-    public PropertiesFile setRoot(final Properties root) {
+    PropertiesFile setRoot(final Properties root) {
         this.loaded = true;
         this.root = root;
         return this;
     }
 
-    public Properties getRoot() {
+    Properties getRoot() {
         if (loaded) return root;
         loaded = true;
         return root = load();
     }
 
-    public Path getFile() {
+    Path getFile() {
         return path;
     }
 
-    public PropertiesFile merge(final Properties properties) {
+    PropertiesFile merge(final Properties properties) {
         final var root = getRoot();
         properties.forEach((key, value) -> {
             if (root.containsKey(key)) return;

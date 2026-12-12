@@ -19,7 +19,7 @@ import java.util.stream.Stream;
 public class ContentTest extends BaseTest {
     @BeforeAll
     public static void setup() {
-        BaseTest.cleanup("test.properties", "test_german.properties", "test_italian.properties", "test_spanish.properties");
+        cleanup("test.properties", "test_german.properties", "test_italian.properties", "test_spanish.properties");
     }
 
     @ParameterizedTest

@@ -364,7 +364,7 @@ final class ComponentBundleImpl implements ComponentBundle {
         }
 
         private void migrateResource(final String resource, final Locale locale, final PropertiesFile file) {
-            var migrator = this.migrator;
+            final var migrator = this.migrator;
             if (migrator == null || !migrator.shouldMigrate(resource, file.getRoot())) return;
 
             final var migrated = new Properties(file.getRoot().size());

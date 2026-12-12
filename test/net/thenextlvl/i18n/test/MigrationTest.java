@@ -58,6 +58,6 @@ public class MigrationTest extends BaseTest implements ResourceMigrator {
 
     @BeforeAll
     public static void setUp() {
-        BaseTest.cleanup("up_to_date.properties", "up_to_date_german.properties");
+        cleanup("up_to_date.properties", "up_to_date_german.properties");
     }
 }

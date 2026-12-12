@@ -17,11 +17,11 @@ import java.util.HashSet;
 import java.util.Locale;
 
 public abstract class BaseTest implements Keyed {
-    protected static final ComponentLogger LOGGER = ComponentLogger.logger("test");
-    protected static final Locale SPANISH = Locale.of("es", "ES");
-    protected static final Path OUTPUT = Path.of("output");
+    private static final ComponentLogger LOGGER = ComponentLogger.logger("test");
+    static final Locale SPANISH = Locale.of("es", "ES");
+    static final Path OUTPUT = Path.of("output");
 
-    protected ComponentBundle bundle = ComponentBundle.builder(key(), OUTPUT)
+    ComponentBundle bundle = ComponentBundle.builder(key(), OUTPUT)
             .resource("test.properties", Locale.US)
             .resource("test_german.properties", Locale.GERMANY)
             .resource("test_italian.properties", Locale.ITALY)
@@ -30,7 +30,7 @@ public abstract class BaseTest implements Keyed {
             .placeholder("prefix", "prefix")
             .build();
 
-    protected static void cleanup(final String... files) {
+    static void cleanup(final String... files) {
         Arrays.stream(files).map(OUTPUT::resolve).forEach(path -> {
             try {
                 Files.deleteIfExists(path);
