@@ -22,7 +22,7 @@
   },
   "extensions": {
     "changeset": { "packages": {
-      "dev.jpm:jpm-api": { "version": "0.12.1", "sha256": "02964c5126079d0780cb81f4d2aad7beb86806e82ac33a1f8f98e590b3548150", "pom": "52a9d2d150d7dd6861ec80a8de88afd31470ab97858afa51902823af54970f6f" },
+      "dev.jpm:jpm-api": { "version": "0.12.1", "sha256": "02964c5126079d0780cb81f4d2aad7beb86806e82ac33a1f8f98e590b3548150", "pom": "52a9d2d150d7dd6861ec80a8de88afd31470ab97858afa51902823af54970f6f", "repository": "https://repo.thenextlvl.net/releases/" },
       "github:java-package-manager/jpm-changeset": { "version": "0.8.0", "tag": "0.8.0", "commit": "7a38c88a084ce1d2d6384cbf42d52c72618d576c", "dependencies": { "dev.jpm:jpm-api": "compile" } }
     } },
     "format": { "packages": {
@@ -30,7 +30,7 @@
       "github:java-package-manager/jpm-format": { "version": "0.17.1", "tag": "0.17.1", "commit": "b4ea4c24dc818173c5e9416778b4996644f67d67", "dependencies": { "dev.jpm:jpm-api": "compile" } }
     } },
     "maven-publish": { "packages": {
-      "dev.jpm:jpm-api": { "version": "0.12.1", "sha256": "02964c5126079d0780cb81f4d2aad7beb86806e82ac33a1f8f98e590b3548150", "pom": "52a9d2d150d7dd6861ec80a8de88afd31470ab97858afa51902823af54970f6f" },
+      "dev.jpm:jpm-api": { "version": "0.12.1", "sha256": "02964c5126079d0780cb81f4d2aad7beb86806e82ac33a1f8f98e590b3548150", "pom": "52a9d2d150d7dd6861ec80a8de88afd31470ab97858afa51902823af54970f6f", "repository": "https://repo.thenextlvl.net/releases/" },
       "github:java-package-manager/maven-publish": { "version": "0.9.0", "tag": "0.9.0", "commit": "f09b4099a4a77de58bd821fbab42b393c0c75ec3", "dependencies": { "dev.jpm:jpm-api": "compile" } }
     } }
   }
