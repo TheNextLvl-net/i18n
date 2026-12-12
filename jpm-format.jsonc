@@ -1,0 +1,29 @@
+{
+  "linter": {
+    "quickFix": {
+      "style": [
+        "FullyQualifiedNameCanBeImported",
+        "LocalCanBeFinal",
+        "MissingSerialAnnotation",
+        "NonJavadocComment",
+        "OnDemandImport",
+        "WeakerAccess"
+      ],
+      "correctness": [
+        "UnusedDeclaration"
+      ]
+    },
+    "rules": {
+      "style": {
+        "LocalCanBeFinal": { "level": "warn" },
+        "MissingSerialAnnotation": { "level": "warn" },
+        "NonJavadocComment": { "level": "warn" },
+        "OnDemandImport": { "level": "warn" },
+        "WeakerAccess": { "level": "warn" }
+      },
+      "correctness": {
+        "UnusedDeclaration": { "level": "warn" }
+      }
+    }
+  }
+}
